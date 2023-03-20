@@ -198,6 +198,5 @@ let hash3: Uint32 = Murmur3("data");
 ```swift
 let mask1: Uint64 = BitSet64(0, 4, true);
 let mask2: Uint16 = BitShiftL16(1, 3);
-
-LogChannel(n"DEBUG", s"BitTest: \(BitTest32(6, 1))");
+let test: Bool = BitTest32(6, 1);
 ```
