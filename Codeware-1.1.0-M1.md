@@ -58,19 +58,80 @@ hello.SetAnchorPoint(0.5, 0.5);
 hello.Reparent(hudRoot);
 ```
 
+### Spawning widgets
+
+When spawning widgets you can attach any custom game or logic controller on the fly.
+If a library item defines controller, it will be overridden by your controller.
+All controller properties set by the library item are inherited.
+
+To override the controller you have to specify the controller class name next to the library item name:
+
+```swift
+let btn = this.SpawnFromLocal(parent, n"HyperlinkButton:MyButtonController");
+```
+
+When widget is spawning the controller will be overriden.
+
+```swift
+public class MyButtonController extends MenuItemController {
+    protected cb func OnInitialize() -> Bool {
+        super.OnInitialize();
+
+        let data: MenuData;
+        data.label = "My Button";
+        data.icon = n"ico_deck_hub";
+
+        this.Init(data);
+    }
+}
+```
+
+Controller overrides also work inside `.inkwidget` library.
+When a widget requires a library item, for example, `inkVirtualGridController`, 
+you can also insert the controller into the library item name: `itemDisplay` → `itemDisplay:MyMod.MyController`.
+
 ### Scripted widgets
 
-Widgets and controllers created from scripts are now attached to all internal game systems and fully functional.
+Widgets and controllers created from scripts are now attached to all game systems and fully functional.
+You can initialize any native controller, e.g. `inkScrollController`, or create your own.
 
-TODO: native controllers `inkScrollController`
+The new `inkComponent` class allows you to define the widget and logic as one unit:
 
-TODO: widget references
+```swift
+public class MyComponent extends inkComponent {
+    // Called when component is created
+    // Must return the root widget of the component
+    protected cb func OnCreate() -> ref<inkWidget> {
+        let root = new inkRectangle();
+        root.SetAnchor(inkEAnchor.Fill);
+        root.SetOpacity(1.0);
 
-TODO: `inkComponent`
+        return root;
+    }
+
+    // Called when component is attached to the widget tree
+    protected cb func OnInitialize() {}
+
+    // Called when component is no longer used anywhere
+    protected cb func OnUninitialize() {}
+    
+    public func SetColor(color: HDRColor) {
+        this.GetRootWidget().SetTintColor(color);
+    }
+}
+```
+
+Then it can be added to an existing widget tree:
+
+```swift
+let comp = new MyComponent();
+comp.SetColor(new HDRColor(1.1761, 0.3809, 0.3476, 1.0));
+comp.Reparent(parent);
+```
 
 ### Backwards compatibility
 
-Existing mods can keep using `inkCustomController`, but it's not recommended for new mods. 
+Existing mods can keep using `inkCustomController` without changes. 
 
 ## Resources
 
@@ -96,12 +157,12 @@ LogChannel(n"DEBUG", s"Loaded: \(ResourceRef.IsLoaded(weapon.effect))");
 
 ## Vehicle System
 
-### Garage manipulations
+### Unlocking vehicles
 
-Player vehicles can now be enabled by record ID instead of string, which normally can't be retrieved at runtime.
+Player vehicles can now be enabled by record ID instead of string, which normally can't be retrieved at runtime:
 
 ```swift
-let vehicleSystem = GameInstance.GetVehicleSystem(game);
+let vehicleSystem = GameInstance.GetVehicleSystem(...);
 vehicleSystem.EnablePlayerVehicleID(t"Vehicle.v_sport2_quadra_type66_avenger_player", true);
 ```
 
@@ -124,17 +185,19 @@ let nodeRef = CreateNodeRef("$/my/new/#node");
 LogChannel(n"DEBUG", s"NodeRef: \(NodeRefToHash(nodeRef))");
 ```
 
-### Hashing
+### Hash functions
 
 ```swift
-let h1: Uint64 = FNV1a64("test");
-let h2: Uint32 = FNV1a32("test");
-let h3: Uint32 = Murmur3("test");
+let hash1: Uint64 = FNV1a64("data");
+let hash2: Uint32 = FNV1a32("data");
+let hash3: Uint32 = Murmur3("data");
 ```
 
 ### Bitwise operations
 
 ```swift
-let b1: Uint64 = BitSet64(0, 4, true);
-let b2: Uint16 = BitShiftL16(1, 3);
+let mask1: Uint64 = BitSet64(0, 4, true);
+let mask2: Uint16 = BitShiftL16(1, 3);
+
+LogChannel(n"DEBUG", s"BitTest: \(BitTest32(6, 1))");
 ```
