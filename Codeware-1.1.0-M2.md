@@ -165,8 +165,8 @@ See the [source code](https://github.com/psiberx/cp2077-codeware/blob/main/scrip
 All UI layers and windows can now be accessed, which gives direct access to all existing widgets, game and logic controllers.
 
 ```swift
-let uiSystem = GameInstance.GetUISystem(...);
-let layers = uiSystem.GetLayers();
+let inkSystem = GameInstance.GetInkSystem();
+let layers = inkSystem.GetLayers();
 
 for layer in layers {
   LogChannel(n"DEBUG", s"UI Layer: \(layer.GetLayerName()) \(layer.GetGameController().GetClassName())");
@@ -176,8 +176,8 @@ for layer in layers {
 You can list all currently spawned game controllers:
 
 ```swift
-let uiSystem = GameInstance.GetUISystem(...);
-let layers = uiSystem.GetLayers();
+let inkSystem = GameInstance.GetInkSystem();
+let layers = inkSystem.GetLayers();
 
 for layer in layers {
   for controller in layer.GetGameControllers() {
@@ -189,8 +189,8 @@ for layer in layers {
 You can also access a layer directly by its name:
 
 ```swift
-let uiSystem = GameInstance.GetUISystem(...);
-let hudRoot = uiSystem.GetLayer(n"inkHUDLayer").GetVirtualWindow();
+let inkSystem = GameInstance.GetInkSystem();
+let hudRoot = inkSystem.GetLayer(n"inkHUDLayer").GetVirtualWindow();
 
 let hello = new inkText();
 hello.SetText("HELLO HUD");
