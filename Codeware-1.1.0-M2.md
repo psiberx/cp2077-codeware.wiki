@@ -142,7 +142,8 @@ class MySpawnHandler extends ScriptableSystem {
     }
 
     private func GetDirection(angle: Float) -> Vector4 {
-        return Vector4.RotateAxis(this.m_player.GetWorldForward(), new Vector4(0, 0, 1, 0), angle / 180.0 * Pi());
+        return Vector4.RotateAxis(this.m_player.GetWorldForward(), new Vector4(0, 0, 1, 0), 
+                                  angle / 180.0 * Pi());
     }
 
     private func GetPosition(distance: Float, angle: Float) -> Vector4 {
