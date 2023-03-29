@@ -9,7 +9,7 @@ let player = GetPlayer(...);
 let components = player.GetComponents();
 
 for component in components {
-    LogChannel(n"DEBUG", s"Component: \(component.GetName()) \(component.GetClassName())");
+  LogChannel(n"DEBUG", s"Component: \(component.GetName()) \(component.GetClassName())");
 }
 ```
 
@@ -45,114 +45,114 @@ otherwise entities will be restored in their last saved state.
 
 ```swift
 class MySpawnHandler extends ScriptableSystem {
-    private let m_entitySystem: wref<DynamicEntitySystem>;
-    private let m_player: wref<GameObject>;
-    private let m_handled: Bool;
+  private let m_entitySystem: wref<DynamicEntitySystem>;
+  private let m_player: wref<GameObject>;
+  private let m_handled: Bool;
 
-    private func OnAttach() {
-        // Initialize entity system.
-        this.m_entitySystem = GameInstance.GetDynamicEntitySystem();
+  private func OnAttach() {
+    // Initialize entity system.
+    this.m_entitySystem = GameInstance.GetDynamicEntitySystem();
 
-        // Register event listener for all entities with MyMod tag.
-        this.m_entitySystem.RegisterListener(n"MyMod", this, n"OnEntityUpdate");
+    // Register event listener for all entities with MyMod tag.
+    this.m_entitySystem.RegisterListener(n"MyMod", this, n"OnEntityUpdate");
 
-        // At this point player instance is not yet initialized.
-        // We wait until earliest event when we can access player.
-        // For new game, it will be OnPlayerAttach callback.
-        // For loaded save, it will be OnRestored callback.
-        this.m_handled = false;
+    // At this point player instance is not yet initialized.
+    // We wait until earliest event when we can access player.
+    // For new game, it will be OnPlayerAttach callback.
+    // For loaded save, it will be OnRestored callback.
+    this.m_handled = false;
+  }
+
+  private func OnRestored(saveVersion: Int32, gameVersion: Int32) {
+    if !this.m_handled {
+      this.HandleSpawning();
+    }
+  }
+
+  private func OnPlayerAttach(request: ref<PlayerAttachRequest>) {
+    if !this.m_handled {
+      this.HandleSpawning();
+    }
+  }
+
+  private cb func OnEntityUpdate(event: DynamicEntityEvent, id: EntityID, tag: CName) {
+    LogChannel(n"DEBUG", s"Entity \(event) \(EntityID.GetHash(id))");
+  }
+
+  private func HandleSpawning() {
+    this.m_handled = true;
+    this.m_player = GetPlayer(this.GetGameInstance());
+
+    // Simple check if we're in the main menu world.
+    if GameInstance.GetSystemRequestsHandler().IsPreGame() {
+      LogChannel(n"DEBUG", "We're in main menu");
+      return;
     }
 
-    private func OnRestored(saveVersion: Int32, gameVersion: Int32) {
-        if !this.m_handled {
-            this.HandleSpawning();
-        }
+    // Check if entities with MyMod tag already present in the world.
+    // Since we spawn persistent entities, they will be restored for a playthrough,
+    // in which we already spawned our entities once.
+    if this.m_entitySystem.IsPopulated(n"MyMod") {
+      LogChannel(n"DEBUG", "Entities restored");
+      return;
     }
 
-    private func OnPlayerAttach(request: ref<PlayerAttachRequest>) {
-        if !this.m_handled {
-            this.HandleSpawning();
-        }
+    // Extra check if there's enough space in front of the player to spawn our entities.
+    if !this.HasSpaceForSpawning() {
+      LogChannel(n"DEBUG", "Can't create entities, there's no space");
+      return;
     }
 
-    private cb func OnEntityUpdate(event: DynamicEntityEvent, id: EntityID, tag: CName) {
-        LogChannel(n"DEBUG", s"Entity \(event) \(EntityID.GetHash(id))");
-    }
+    let npcSpec = new DynamicEntitySpec();
+    npcSpec.recordID = t"Character.spr_animals_bouncer1_ranged1_omaha_mb";
+    npcSpec.appearanceName = n"random";
+    npcSpec.position = this.GetPosition(4.0, -45.0);
+    npcSpec.orientation = this.GetOrientation(-40.0);
+    npcSpec.persistState = true;
+    npcSpec.persistSpawn = true;
+    npcSpec.tags = [n"MyMod"];
 
-    private func HandleSpawning() {
-        this.m_handled = true;
-        this.m_player = GetPlayer(this.GetGameInstance());
+    let carSpec = new DynamicEntitySpec();
+    carSpec.recordID = t"Vehicle.v_sport2_quadra_type66";
+    carSpec.appearanceName = n"quadra_type66__basic_bulleat";
+    carSpec.position = this.GetPosition(5.5, 0.0);
+    carSpec.orientation = this.GetOrientation(90.0);
+    carSpec.persistState = true;
+    carSpec.persistSpawn = true;
+    carSpec.tags = [n"MyMod", n"MyMod.Car"];
 
-        // Simple check if we're in the main menu world.
-        if GameInstance.GetSystemRequestsHandler().IsPreGame() {
-            LogChannel(n"DEBUG", "We're in main menu");
-            return;
-        }
+    let deviceSpec = new DynamicEntitySpec();
+    deviceSpec.templatePath = r"base\\gameplay\\devices\\drop_points\\drop_point.ent";
+    deviceSpec.position = this.GetPosition(5.0, 45.0);
+    deviceSpec.orientation = this.GetOrientation(225.0);
+    deviceSpec.persistState = true;
+    deviceSpec.persistSpawn = true;
+    deviceSpec.tags = [n"MyMod"];
 
-        // Check if entities with MyMod tag already present in the world.
-        // Since we spawn persistent entities, they will be restored for a playthrough,
-        // in which we already spawned our entities once.
-        if this.m_entitySystem.IsPopulated(n"MyMod") {
-            LogChannel(n"DEBUG", "Entities restored");
-            return;
-        }
+    this.m_entitySystem.CreateEntity(npcSpec);
+    this.m_entitySystem.CreateEntity(carSpec);
+    this.m_entitySystem.CreateEntity(deviceSpec);
 
-        // Extra check if there's enough space in front of the player to spawn our entities.
-        if !this.HasSpaceForSpawning() {
-            LogChannel(n"DEBUG", "Can't create entities, there's no space");
-            return;
-        }
+    LogChannel(n"DEBUG", "Entities created");
+  }
 
-        let npcSpec = new DynamicEntitySpec();
-        npcSpec.recordID = t"Character.spr_animals_bouncer1_ranged1_omaha_mb";
-        npcSpec.appearanceName = n"random";
-        npcSpec.position = this.GetPosition(4.0, -45.0);
-        npcSpec.orientation = this.GetOrientation(-40.0);
-        npcSpec.persistState = true;
-        npcSpec.persistSpawn = true;
-        npcSpec.tags = [n"MyMod"];
+  private func HasSpaceForSpawning() -> Bool {
+    return !IsEntityInInteriorArea(this.m_player)
+        && SpatialQueriesHelper.HasSpaceInFront(this.m_player, 0.1, 10.0, 10.0, 2.0);
+  }
 
-        let carSpec = new DynamicEntitySpec();
-        carSpec.recordID = t"Vehicle.v_sport2_quadra_type66";
-        carSpec.appearanceName = n"quadra_type66__basic_bulleat";
-        carSpec.position = this.GetPosition(5.5, 0.0);
-        carSpec.orientation = this.GetOrientation(90.0);
-        carSpec.persistState = true;
-        carSpec.persistSpawn = true;
-        carSpec.tags = [n"MyMod", n"MyMod.Car"];
+  private func GetDirection(angle: Float) -> Vector4 {
+    return Vector4.RotateAxis(this.m_player.GetWorldForward(), new Vector4(0, 0, 1, 0), 
+                              angle / 180.0 * Pi());
+  }
 
-        let deviceSpec = new DynamicEntitySpec();
-        deviceSpec.templatePath = r"base\\gameplay\\devices\\drop_points\\drop_point.ent";
-        deviceSpec.position = this.GetPosition(5.0, 45.0);
-        deviceSpec.orientation = this.GetOrientation(225.0);
-        deviceSpec.persistState = true;
-        deviceSpec.persistSpawn = true;
-        deviceSpec.tags = [n"MyMod"];
+  private func GetPosition(distance: Float, angle: Float) -> Vector4 {
+    return this.m_player.GetWorldPosition() + this.GetDirection(angle) * distance;
+  }
 
-        this.m_entitySystem.CreateEntity(npcSpec);
-        this.m_entitySystem.CreateEntity(carSpec);
-        this.m_entitySystem.CreateEntity(deviceSpec);
-
-        LogChannel(n"DEBUG", "Entities created");
-    }
-
-    private func HasSpaceForSpawning() -> Bool {
-        return !IsEntityInInteriorArea(this.m_player)
-                && SpatialQueriesHelper.HasSpaceInFront(this.m_player, 0.1, 10.0, 10.0, 2.0);
-    }
-
-    private func GetDirection(angle: Float) -> Vector4 {
-        return Vector4.RotateAxis(this.m_player.GetWorldForward(), new Vector4(0, 0, 1, 0), 
-                                  angle / 180.0 * Pi());
-    }
-
-    private func GetPosition(distance: Float, angle: Float) -> Vector4 {
-        return this.m_player.GetWorldPosition() + this.GetDirection(angle) * distance;
-    }
-
-    private func GetOrientation(angle: Float) -> Quaternion {
-        return EulerAngles.ToQuat(Vector4.ToRotation(this.GetDirection(angle)));
-    }
+  private func GetOrientation(angle: Float) -> Quaternion {
+    return EulerAngles.ToQuat(Vector4.ToRotation(this.GetDirection(angle)));
+  }
 }
 ```
 
@@ -169,7 +169,7 @@ let uiSystem = GameInstance.GetUISystem(...);
 let layers = uiSystem.GetLayers();
 
 for layer in layers {
-    LogChannel(n"DEBUG", s"UI Layer: \(layer.GetLayerName()) \(layer.GetGameController().GetClassName())");
+  LogChannel(n"DEBUG", s"UI Layer: \(layer.GetLayerName()) \(layer.GetGameController().GetClassName())");
 }
 ```
 
@@ -180,9 +180,9 @@ let uiSystem = GameInstance.GetUISystem(...);
 let layers = uiSystem.GetLayers();
 
 for layer in layers {
-    for controller in layer.GetGameControllers() {
-        LogChannel(n"DEBUG", s"Game Controller: \(controller.GetClassName())");
-    }
+  for controller in layer.GetGameControllers() {
+    LogChannel(n"DEBUG", s"Game Controller: \(controller.GetClassName())");
+  }
 }
 ```
 
@@ -219,15 +219,15 @@ When widget is spawning the controller will be overriden.
 
 ```swift
 public class MyButtonController extends MenuItemController {
-    protected cb func OnInitialize() -> Bool {
-        super.OnInitialize();
+  protected cb func OnInitialize() -> Bool {
+    super.OnInitialize();
 
-        let data: MenuData;
-        data.label = "My Button";
-        data.icon = n"ico_deck_hub";
+    let data: MenuData;
+    data.label = "My Button";
+    data.icon = n"ico_deck_hub";
 
-        this.Init(data);
-    }
+    this.Init(data);
+  }
 }
 ```
 
@@ -244,25 +244,25 @@ The new `inkComponent` class allows you to define the widget and logic as one un
 
 ```swift
 public class MyComponent extends inkComponent {
-    // Called when component is created
-    // Must return the root widget of the component
-    protected cb func OnCreate() -> ref<inkWidget> {
-        let root = new inkRectangle();
-        root.SetAnchor(inkEAnchor.Fill);
-        root.SetOpacity(1.0);
+  // Called when component is created
+  // Must return the root widget of the component
+  protected cb func OnCreate() -> ref<inkWidget> {
+    let root = new inkRectangle();
+    root.SetAnchor(inkEAnchor.Fill);
+    root.SetOpacity(1.0);
 
-        return root;
-    }
+    return root;
+  }
 
-    // Called when component is attached to the widget tree
-    protected cb func OnInitialize() {}
+  // Called when component is attached to the widget tree
+  protected cb func OnInitialize() {}
 
-    // Called when component is no longer used anywhere
-    protected cb func OnUninitialize() {}
-    
-    public func SetColor(color: HDRColor) {
-        this.GetRootWidget().SetTintColor(color);
-    }
+  // Called when component is no longer used anywhere
+  protected cb func OnUninitialize() {}
+  
+  public func SetColor(color: HDRColor) {
+    this.GetRootWidget().SetTintColor(color);
+  }
 }
 ```
 
@@ -311,7 +311,7 @@ For example, you can use to check if mod is intalled correctly:
 ```swift
 let depot = GameInstance.GetResourceDepot();
 if !depot.IsArchiveExists("MyMod.archive") {
-    LogChannel(n"DEBUG", "MyMod.archive not found. Did you enable mods?");
+  LogChannel(n"DEBUG", "MyMod.archive not found. Did you enable mods?");
 }
 ```
 
@@ -320,7 +320,7 @@ Or to handle compatibility with another mod:
 ```swift
 let depot = GameInstance.GetResourceDepot();
 if depot.IsResourceExists(r"mod\\entities\\vehicle.ent") {
-    LogChannel(n"DEBUG", "Another mod detected");
+  LogChannel(n"DEBUG", "Another mod detected");
 }
 ```
 
@@ -334,11 +334,11 @@ You can get various type information using type name or variable:
 let cls = Reflection.GetClass(n"inkWidget");
 
 if cls.IsNative() {
-    LogChannel(n"DEBUG", s"\(cls.GetName()) is native class");
+  LogChannel(n"DEBUG", s"\(cls.GetName()) is native class");
 }
 
 for prop in cls.GetProperties() {
-    LogChannel(n"DEBUG", s"\(prop.GetName()): \(prop.GetType().GetName())");
+  LogChannel(n"DEBUG", s"\(prop.GetName()): \(prop.GetType().GetName())");
 }
 ```
 
@@ -375,26 +375,26 @@ You can implement your own callbacks similar to game native callbacks:
 
 ```swift
 struct MyCallback {
-    let target: wref<IScriptable>;
-    let function: CName;
+  let target: wref<IScriptable>;
+  let function: CName;
 }
 
 class MyService {
-    private let callbacks: array<MyCallback>;
+  private let callbacks: array<MyCallback>;
 
-    public func RegisterCallback(target: ref<IScriptable>, function: CName) {
-        ArrayPush(this.callbacks, new MyCallback(target, function));
+  public func RegisterCallback(target: ref<IScriptable>, function: CName) {
+    ArrayPush(this.callbacks, new MyCallback(target, function));
+  }
+  
+  public func FireCallbacks(data: ref<IScriptable>) {
+    for callback in this.callbacks {
+      if IsDefined(callback.target) {
+        Reflection.GetClassOf(callback.target)
+          .GetFunction(callback.function)
+          .Call(callback.target, [data]);
+      }
     }
-    
-    public func FireCallbacks(data: ref<IScriptable>) {
-        for callback in this.callbacks {
-            if IsDefined(callback.target) {
-                Reflection.GetClassOf(callback.target)
-                    .GetFunction(callback.function)
-                    .Call(callback.target, [data]);
-            }
-        }
-    }
+  }
 }
 ```
 
@@ -402,23 +402,23 @@ You can also handle call status and return value:
 
 ```swift
 class MyService {
-    public func FireCallback(target: ref<IScriptable>, function: CName, data: ref<IScriptable>) {
-        let type = Reflection.GetClassOf(target);
-        let callable = type.GetFunction(function);
-        
-        if IsDefined(callable) {
-            let status = false;
-            let result = callable.Call(target, [data], status);
-            
-            if status {
-                LogChannel(n"DEBUG", s"Result: \(VariantTypeName(result))");
-            } else {
-                LogChannel(n"DEBUG", s"Method \(type.GetName()).\(function) must accept one IScriptable parameter");
-            }
-        } else {
-            LogChannel(n"DEBUG", s"Method \(type.GetName()).\(function) not found");
-        }
+  public func FireCallback(target: ref<IScriptable>, function: CName, data: ref<IScriptable>) {
+    let type = Reflection.GetClassOf(target);
+    let callable = type.GetFunction(function);
+    
+    if IsDefined(callable) {
+      let status = false;
+      let result = callable.Call(target, [data], status);
+      
+      if status {
+        LogChannel(n"DEBUG", s"Result: \(VariantTypeName(result))");
+      } else {
+        LogChannel(n"DEBUG", s"Method \(type.GetName()).\(function) must accept one parameter");
+      }
+    } else {
+      LogChannel(n"DEBUG", s"Method \(type.GetName()).\(function) not found");
     }
+  }
 }
 ```
 
@@ -426,9 +426,9 @@ Don't forget to use `cb` modifier for callbacks to be able to use functions shor
 
 ```swift
 class MyHandler {
-    protected cb func Callback(data: ref<IScriptable>) {
-        LogChannel(n"DEBUG", s"It's working! Received \(data.GetClassName()).");
-    }
+  protected cb func Callback(data: ref<IScriptable>) {
+    LogChannel(n"DEBUG", s"It's working! Received \(data.GetClassName()).");
+  }
 }
 
 let handler = new MyHandler();
