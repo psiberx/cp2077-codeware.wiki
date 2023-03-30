@@ -25,7 +25,7 @@ To create a new entity you have to define an entity spec using next options:
 | `appearanceName` |    `CName`     |   `None`   | Initial appearance. If not set, then appearance will be determined based on the record and/or entity template.                           |
 | `position`       |   `Vector4`    |   `Zero`   | Initial spawn position.                                                                                                                  |
 | `orientation`    |  `Quaternion`  | `Identity` | Initial spawn rotation.                                                                                                                  |
-| `persistState`   |     `Bool`     |  `false`   | If `true`, the entity state will be saved and restored on next game load, otherwise it will be reset to the initial state on eacn spawn. |
+| `persistState`   |     `Bool`     |  `false`   | If `true`, the entity state will be saved and restored on next game load, otherwise it will be reset to the initial state on every spawn. |
 | `persistSpawn`   |     `Bool`     |  `false`   | If `true`, the entity will be automatically spawned on next game load, otherwise it will exist until the end of the session.             |
 | `alwaysSpawned`  |     `Bool`     |  `false`   | If `true`, the entity will be kept always spawned during the game session, otherwise it will only spawn when player is around.           |
 | `spawnInView`    |     `Bool`     |   `true`   | If `true`, the entity will spawn even if player sees the spawn position, otherwise it will wait until player will look away.             |
@@ -89,7 +89,7 @@ class MySpawnHandler extends ScriptableSystem {
       return;
     }
 
-    // Check if entities with MyMod tag already present in the world.
+    // Check if entities with MyMod tag already present in the system.
     // Since we spawn persistent entities, they will be restored for a playthrough,
     // in which we already spawned our entities once.
     if this.m_entitySystem.IsPopulated(n"MyMod") {
