@@ -75,8 +75,8 @@ class MySpawnHandler extends ScriptableSystem {
     }
   }
 
-  private cb func OnEntityUpdate(event: DynamicEntityEvent, id: EntityID, tag: CName) {
-    LogChannel(n"DEBUG", s"Entity \(event) \(EntityID.GetHash(id))");
+  private cb func OnEntityUpdate(event: ref<DynamicEntityEvent>) {
+    LogChannel(n"DEBUG", s"Entity \(event.GetType()) \(EntityID.GetHash(event.GetEntityID()))");
   }
 
   private func HandleSpawning() {
