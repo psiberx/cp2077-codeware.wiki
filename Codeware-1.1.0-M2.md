@@ -445,7 +445,7 @@ and apply different logic, access it safely.
 
 ## Utilities
 
-### CNames
+### CName
 
 ```swift
 let name = n"test";
@@ -454,12 +454,20 @@ let hash = NameToHash(name);
 LogChannel(n"DEBUG", s"Name: \(name) -> Hash: \(hash)");
 ```
 
-### NodeRefs
+### NodeRef
 
 ```swift
 let nodeRef = CreateNodeRef("$/my/new/#node");
 
 LogChannel(n"DEBUG", s"NodeRef: \(NodeRefToHash(nodeRef))");
+```
+
+### CRUID
+
+```swift
+let id = CreateCRUID(1337ul);
+
+LogChannel(n"DEBUG", s"CRUID: \(CRUIDToHash(id))");
 ```
 
 ### Hash functions
