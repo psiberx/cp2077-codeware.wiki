@@ -310,7 +310,7 @@ For example, you can use to check if mod is intalled correctly:
 
 ```swift
 let depot = GameInstance.GetResourceDepot();
-if !depot.IsArchiveExists("MyMod.archive") {
+if !depot.ArchiveExists("MyMod.archive") {
   LogChannel(n"DEBUG", "MyMod.archive not found. Did you enable mods?");
 }
 ```
@@ -319,7 +319,7 @@ Or to handle compatibility with another mod:
 
 ```swift
 let depot = GameInstance.GetResourceDepot();
-if depot.IsResourceExists(r"mod\\entities\\vehicle.ent") {
+if depot.ResourceExists(r"mod\\entities\\vehicle.ent") {
   LogChannel(n"DEBUG", "Another mod detected");
 }
 ```
