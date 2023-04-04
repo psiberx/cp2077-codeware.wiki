@@ -440,8 +440,8 @@ service.FireCallbacks(new GameObject());
 ### Mods and patches compatibility
 
 In cases where you can't use conditional compilation with `ModuleExists()`, 
-you can use reflection to check if a particular class, property or function exists 
-and apply different logic, access it safely.
+you can use reflection to check if a particular class, property or function exists, 
+apply different logic and access it safely.
 
 ## Utilities
 
