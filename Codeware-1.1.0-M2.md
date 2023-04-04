@@ -5,7 +5,7 @@
 You can access entity components using new `GetComponents()` method.
 
 ```swift
-let player = GetPlayer(...);
+let player = GetPlayer(GetGameInstance());
 let components = player.GetComponents();
 
 for component in components {
@@ -493,6 +493,6 @@ let test: Bool = BitTest32(6, 1);
 Player vehicles can now be enabled by record ID instead of string, which normally can't be retrieved at runtime:
 
 ```swift
-let vehicleSystem = GameInstance.GetVehicleSystem(...);
+let vehicleSystem = GameInstance.GetVehicleSystem(GetGameInstance());
 vehicleSystem.EnablePlayerVehicleID(t"Vehicle.v_sport2_quadra_type66_avenger_player", true);
 ```
