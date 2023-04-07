@@ -757,7 +757,7 @@ apply different logic and access it safely.
 ### Reference
 
 - [Reflection](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Reflection/Reflection.reds)
-- [Reflection](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Reflection/ReflectionType.reds)
+- [ReflectionType](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Reflection/ReflectionType.reds)
 - [ReflectionEnum](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Reflection/ReflectionEnum.reds)
 - [ReflectionClass](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Reflection/ReflectionClass.reds)
 - [ReflectionProp](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Reflection/ReflectionProp.reds)
