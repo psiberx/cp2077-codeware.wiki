@@ -1,3 +1,5 @@
+Version: [Codeware 1.1.0 RC1](https://github.com/psiberx/cp2077-codeware/releases/tag/v1.1.0-rc1)
+
 ## Entities
 
 ### Components
