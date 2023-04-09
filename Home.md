@@ -623,7 +623,8 @@ registerForEvent('onInit', function()
     }
   })
 
-  local token = Game.GetResourceDepot():LoadResource([[base\vehicles\standard\v_standard3_thorton_mackinaw_larimore_01.ent]])
+  local path = [[base\vehicles\standard\v_standard3_thorton_mackinaw_larimore_01.ent]]
+  local token = Game.GetResourceDepot():LoadResource(path)
   if not token:IsFailed() then
     token:RegisterCallback(listener:Target(), listener:Function('OnResourceReady'))
     waiting[token:GetHash()] = token
