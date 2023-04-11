@@ -1,5 +1,3 @@
-Version: [Codeware 1.1.0 RC1](https://github.com/psiberx/cp2077-codeware/releases/tag/v1.1.0-rc1)
-
 ## Entities
 
 ### Components
@@ -234,12 +232,21 @@ Using callback system you can listen to various game events.
 
 | Event Name            | Event Object Type      | Description                                                                                        |
 |:----------------------|:-----------------------|:---------------------------------------------------------------------------------------------------|
-| `Entity/Assemble`     | `EntityLifecycleEvent` | The earliest stage of entity creation process. Entity ID is not assigned yet.                      |
+| `Entity/Assemble`     | `EntityLifecycleEvent` | The earliest phase of entity creation process. Entity ID is not assigned yet.                      |
 | `Entity/Initialize`   | `EntityLifecycleEvent` | Fired when entity is assembled and ready for use. Entity ID is assigned at this stage.             |
 | `Entity/Reassemble`   | `EntityLifecycleEvent` | Fired when components dynamically added or removed from entity. For example, when you equip items. |
 | `Entity/Attach`       | `EntityLifecycleEvent` | Fired when entity is added to the world. Can be fired multiple times during entity lifetime.       |
 | `Entity/Detach`       | `EntityLifecycleEvent` | Fired when entity is removed from the world. Can be fired multiple times during entity lifetime.   |
 | `Entity/Uninitialize` | `EntityLifecycleEvent` | The last stage of entity lifecycle before disposal.                                                |
+| `Session/BeforeStart` | `GameSessionEvent`     |                                                                                                    |
+| `Session/Start`       | `GameSessionEvent`     |                                                                                                    |
+| `Session/Ready`       | `GameSessionEvent`     |                                                                                                    |
+| `Session/BeforeEnd`   | `GameSessionEvent`     |                                                                                                    |
+| `Session/End`         | `GameSessionEvent`     |                                                                                                    |
+| `Session/BeforeSave`  | `GameSessionEvent`     |                                                                                                    |
+| `Session/AfterSave`   | `GameSessionEvent`     |                                                                                                    |
+| `Session/Pause`       | `GameSessionEvent`     |                                                                                                    |
+| `Session/Resume`      | `GameSessionEvent`     |                                                                                                    |
 
 ```swift
 class MyEntityWatcher extends ScriptableSystem {
@@ -273,16 +280,11 @@ class MyModEnv extends ScriptableEnv {
 
   private cb func OnLoad() {
     this.m_callbackSystem = GameInstance.GetCallbackSystem();
-    this.m_callbackSystem.RegisterCallback(n"Entity/Initialize", this, n"OnEntityEvent", true);
-    this.m_callbackSystem.RegisterCallback(n"Entity/Uninitialize", this, n"OnEntityEvent", true);
+    this.m_callbackSystem.RegisterCallback(n"Session/Ready", this, n"OnSessionReady", true);
   }
 
-  private cb func OnEntityEvent(event: ref<EntityLifecycleEvent>) {
-    let entity = event.GetEntity();
-    let type = entity.GetClassName();
-    let id = EntityID.GetHash(entity.GetEntityID());
-
-    LogChannel(n"DEBUG", s"\(event.GetEventName()) \(type)/\(id)");
+  private cb func OnSessionReady(event: ref<GameSessionEvent>) {
+    LogChannel(n"DEBUG", "All systems ready");
   }
 }
 ```
@@ -293,6 +295,7 @@ Unlike other game systems, callback system can be accessed before game instance 
 
 - [ScriptableEnv](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Scripting/ScriptableEnv.reds)
 - [CallbackSystem](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Scripting/CallbackSystem.reds)
+- [GameSessionEvent](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Scripting/GameSessionEvent.reds)
 - [EntityLifecycleEvent](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Scripting/EntityLifecycleEvent.reds)
 
 ## Widgets
