@@ -1,3 +1,5 @@
+Version: 1.1.1 
+
 ## Entities
 
 ### Components
@@ -238,15 +240,17 @@ Using callback system you can listen to various game events.
 | `Entity/Attach`       | `EntityLifecycleEvent` | Fired when entity is added to the world. Can be fired multiple times during entity lifetime.       |
 | `Entity/Detach`       | `EntityLifecycleEvent` | Fired when entity is removed from the world. Can be fired multiple times during entity lifetime.   |
 | `Entity/Uninitialize` | `EntityLifecycleEvent` | The last stage of entity lifecycle before disposal.                                                |
-| `Session/BeforeStart` | `GameSessionEvent`     |                                                                                                    |
-| `Session/Start`       | `GameSessionEvent`     |                                                                                                    |
-| `Session/Ready`       | `GameSessionEvent`     |                                                                                                    |
-| `Session/BeforeEnd`   | `GameSessionEvent`     |                                                                                                    |
-| `Session/End`         | `GameSessionEvent`     |                                                                                                    |
-| `Session/BeforeSave`  | `GameSessionEvent`     |                                                                                                    |
-| `Session/AfterSave`   | `GameSessionEvent`     |                                                                                                    |
-| `Session/Pause`       | `GameSessionEvent`     |                                                                                                    |
-| `Session/Resume`      | `GameSessionEvent`     |                                                                                                    |
+| `Session/BeforeStart` | `GameSessionEvent`     | Fired when a new session starts and game systems begin initialization.                             |
+| `Session/Start`       | `GameSessionEvent`     | Fired when game systems are initialized, including scriptable systems.                             |
+| `Session/Ready`       | `GameSessionEvent`     | Fired when session data is loaded and all entities are initialized and spawned.                    |
+| `Session/BeforeEnd`   | `GameSessionEvent`     | Fired when session is going to end, but all game objects are still available.                      |
+| `Session/End`         | `GameSessionEvent`     | Fired when game systems begin to dispose game objects and other session data.                      |
+| `Session/BeforeSave`  | `GameSessionEvent`     | Fired right before saving and is guaranteed to prevent saving until callback is finished.          |
+| `Session/AfterSave`   | `GameSessionEvent`     | Fired right after saving.                                                                          |
+| `Session/Pause`       | `GameSessionEvent`     | Fired when game is paused.                                                                         |
+| `Session/Resume`      | `GameSessionEvent`     | Fired when game is resumed.                                                                        |
+| `Input/Key`           | `KeyInputEvent`        | Catches any keyboard and mouse button inputs.                                                      |
+| `Input/Axis`          | `AxisInputEvent`       |                                                                                                    |
 
 ```swift
 class MyEntityWatcher extends ScriptableSystem {
@@ -281,10 +285,15 @@ class MyModEnv extends ScriptableEnv {
   private cb func OnLoad() {
     this.m_callbackSystem = GameInstance.GetCallbackSystem();
     this.m_callbackSystem.RegisterCallback(n"Session/Ready", this, n"OnSessionReady", true);
+    this.m_callbackSystem.RegisterCallback(n"Input/Key", this, n"OnKeyInput", true);
   }
 
   private cb func OnSessionReady(event: ref<GameSessionEvent>) {
     LogChannel(n"DEBUG", "All systems ready");
+  }
+
+  private cb func OnKeyInput(event: ref<KeyInputEvent>) {
+    LogChannel(n"DEBUG", s"Input: \(event.GetAction()) \(event.GetKey())");
   }
 }
 ```
@@ -297,6 +306,7 @@ Unlike other game systems, callback system can be accessed before game instance 
 - [CallbackSystem](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Scripting/CallbackSystem.reds)
 - [GameSessionEvent](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Scripting/GameSessionEvent.reds)
 - [EntityLifecycleEvent](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Scripting/EntityLifecycleEvent.reds)
+- [KeyInputEvent](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Scripting/KeyInputEvent.reds)
 
 ## Widgets
 
