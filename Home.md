@@ -1,4 +1,4 @@
-Version: 1.1.1 
+Version: 1.1.4
 
 ## Entities
 
@@ -238,6 +238,7 @@ Using callback system you can listen to various game events.
 | `Entity/Initialize`   | `EntityLifecycleEvent` | Fired when entity is assembled and ready for use. Entity ID is assigned at this stage.             |
 | `Entity/Reassemble`   | `EntityLifecycleEvent` | Fired when components dynamically added or removed from entity. For example, when you equip items. |
 | `Entity/Attach`       | `EntityLifecycleEvent` | Fired when entity is added to the world. Can be fired multiple times during entity lifetime.       |
+| `Entity/Attached`     | `EntityLifecycleEvent` | Fired when attachment process is complete for entity.                                              |
 | `Entity/Detach`       | `EntityLifecycleEvent` | Fired when entity is removed from the world. Can be fired multiple times during entity lifetime.   |
 | `Entity/Uninitialize` | `EntityLifecycleEvent` | The last stage of entity lifecycle before disposal.                                                |
 | `Session/BeforeStart` | `GameSessionEvent`     | Fired when a new session starts and game systems begin initialization.                             |
@@ -828,5 +829,6 @@ let test: Bool = BitTest32(6, 1);
 - [CName](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Utils/CName.reds)
 - [CRUID](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Utils/CRUID.reds)
 - [NodeRef](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Utils/NodeRef.reds)
+- [String](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Utils/String.reds)
 - [Hash](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Utils/Hash.reds)
 - [Bits](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Utils/Bits.reds)
