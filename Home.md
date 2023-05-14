@@ -277,7 +277,7 @@ class MyEntityWatcher extends ScriptableSystem {
 ```
 
 By default callbacks are auto removed at the end of the session.
-But you can register a callback that will stick between sessions by passing 3rd parameter `sticky = true`.
+But you can register a callback that will stick between sessions by passing 4th parameter `sticky = true`.
 
 ```swift
 class MyModEnv extends ScriptableEnv {
