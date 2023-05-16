@@ -832,3 +832,21 @@ let test: Bool = BitTest32(6, 1);
 - [String](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Utils/String.reds)
 - [Hash](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Utils/Hash.reds)
 - [Bits](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Utils/Bits.reds)
+
+## CyberEngineTweaks
+
+```lua
+registerForEvent('onHook', function()
+  Observe('CET.ScriptHook', 'OnLoad', function()
+    -- Scripts loaded
+  end)
+
+  Observe('CET.ScriptHook', 'OnReload', function()
+    -- Scripts hot reloaded
+  end)
+
+  Observe('CET.ScriptHook', 'OnInitialize', function()
+    -- Game instance is ready
+  end)
+end)
+```
