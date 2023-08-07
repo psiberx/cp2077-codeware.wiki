@@ -1,4 +1,4 @@
-Version: 1.1.6
+Version: 1.1.8
 
 ## Entities
 
@@ -250,8 +250,8 @@ Using callback system you can listen to various game events.
 | `Session/AfterSave`   | `GameSessionEvent`     | Fired right after saving.                                                                          |
 | `Session/Pause`       | `GameSessionEvent`     | Fired when game is paused.                                                                         |
 | `Session/Resume`      | `GameSessionEvent`     | Fired when game is resumed.                                                                        |
-| `Input/Key`           | `KeyInputEvent`        | Catches any keyboard and mouse button inputs.                                                      |
-| `Input/Axis`          | `AxisInputEvent`       |                                                                                                    |
+| `Input/Key`           | `KeyInputEvent`        | Catches keyboard, mouse and controller button inputs.                                                      |
+| `Input/Axis`          | `AxisInputEvent`       | Catches mouse movements and controller axis inputs.                                                                                                   |
 
 ```swift
 class MyEntityWatcher extends ScriptableSystem {
@@ -308,6 +308,7 @@ Unlike other game systems, callback system can be accessed before game instance 
 - [GameSessionEvent](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Scripting/GameSessionEvent.reds)
 - [EntityLifecycleEvent](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Scripting/EntityLifecycleEvent.reds)
 - [KeyInputEvent](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Scripting/KeyInputEvent.reds)
+- [AxisInputEvent](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Scripting/AxisInputEvent.reds)
 
 ## Widgets
 
