@@ -189,7 +189,7 @@ class MySpawnHandler extends ScriptableSystem {
 - [DynamicEntitySpec](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/World/DynamicEntitySpec.reds)
 - [DynamicEntityEvent](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/World/DynamicEntityEvent.reds)
 
-## Vehicles
+## Systems
 
 ### Unlocking vehicles
 
@@ -199,8 +199,6 @@ Player vehicles can now be enabled by record ID instead of string, which normall
 let vehicleSystem = GameInstance.GetVehicleSystem(GetGameInstance());
 vehicleSystem.EnablePlayerVehicleID(t"Vehicle.v_sport2_quadra_type66_avenger_player", true);
 ```
-
-## Inventory
 
 ### Managing wardrobe
 
