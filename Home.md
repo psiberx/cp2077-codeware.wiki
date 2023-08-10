@@ -1,4 +1,4 @@
-Version: 1.1.8
+Version: 1.1.9
 
 ## Entities
 
@@ -198,6 +198,17 @@ Player vehicles can now be enabled by record ID instead of string, which normall
 ```swift
 let vehicleSystem = GameInstance.GetVehicleSystem(GetGameInstance());
 vehicleSystem.EnablePlayerVehicleID(t"Vehicle.v_sport2_quadra_type66_avenger_player", true);
+```
+
+## Inventory
+
+### Managing wardrobe
+
+Items can be permanently removed from wardrobe:
+
+```swift
+let wardrobeSystem = GameInstance.GetWardrobeSystem(GetGameInstance());
+wardrobeSystem.ForgetItemID(ItemID.FromTDBID("Items.Glasses_03_basic_09"));
 ```
 
 ## Lifecycle
