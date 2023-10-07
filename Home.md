@@ -1,4 +1,4 @@
-Version: 1.1.10
+Version: 1.3.0
 
 ## Entities
 
@@ -202,7 +202,14 @@ vehicleSystem.EnablePlayerVehicleID(t"Vehicle.v_sport2_quadra_type66_avenger_pla
 
 ## Inventory
 
-...
+### Managing wardrobe
+
+Items can be permanently removed from wardrobe:
+
+```swift
+let wardrobeSystem = GameInstance.GetWardrobeSystem(GetGameInstance());
+wardrobeSystem.ForgetItemID(ItemID.FromTDBID("Items.Glasses_03_basic_09"));
+```
 
 ## Lifecycle
 
