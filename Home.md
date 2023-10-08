@@ -1,4 +1,4 @@
-Version: 1.3.0
+Version: 1.3.1
 
 ## Entities
 
@@ -209,6 +209,33 @@ Items can be permanently removed from wardrobe:
 ```swift
 let wardrobeSystem = GameInstance.GetWardrobeSystem(GetGameInstance());
 wardrobeSystem.ForgetItemID(ItemID.FromTDBID("Items.Glasses_03_basic_09"));
+```
+
+## Weather
+
+### Set weather on demand
+
+You can request the weather using new `SetWeather()` method:
+
+```swift
+let weatherSystem = GameInstance.GetWeatherSystem(GetGameInstance());
+weatherSystem.SetWeather(n"24h_weather_rain", 10.0, 5);
+```
+
+The second parameter `blendTime` controls the smoothness of the weather transition.
+Depending on the area and current weather cycle, it may be necessary to use a higher priority as the third parameter for the weather to take effect.
+
+To release the weather and allow it to return to its normal cycle, call `ResetWeather()` method:
+
+```swift
+weatherSystem.ResetWeather();
+```
+
+To immediately restore the weather for the area without waithing for the next cycle, 
+set parameter `forceRestore` to `true`:
+
+```swift
+weatherSystem.ResetWeather(true);
 ```
 
 ## Lifecycle
