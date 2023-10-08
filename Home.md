@@ -200,6 +200,10 @@ let vehicleSystem = GameInstance.GetVehicleSystem(GetGameInstance());
 vehicleSystem.EnablePlayerVehicleID(t"Vehicle.v_sport2_quadra_type66_avenger_player", true);
 ```
 
+### Reference
+
+- [VehicleSystem](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/World/VehicleSystem.reds)
+
 ## Inventory
 
 ### Managing wardrobe
@@ -210,6 +214,10 @@ Items can be permanently removed from wardrobe:
 let wardrobeSystem = GameInstance.GetWardrobeSystem(GetGameInstance());
 wardrobeSystem.ForgetItemID(ItemID.FromTDBID("Items.Glasses_03_basic_09"));
 ```
+
+### Reference
+
+- [WardrobeSystem](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Inventory/WardrobeSystem.reds)
 
 ## Weather
 
@@ -237,6 +245,10 @@ set parameter `forceRestore` to `true`:
 ```swift
 weatherSystem.ResetWeather(true);
 ```
+
+### Reference
+
+- [WeatherSystem](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/World/WeatherSystem.reds)
 
 ## Lifecycle
 
