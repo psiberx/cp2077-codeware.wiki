@@ -2,6 +2,17 @@ Version: 1.3.1
 
 ## Entities
 
+### Entity template
+
+You can get path to entity template used to create entity:
+
+```swift
+let player = GetPlayer(GetGameInstance());
+let template = entity.GetTemplatePath();
+
+LogChannel(n"DEBUG", s"Entity Template: \(ResRef.GetHash(template))");
+```
+
 ### Components
 
 You can access entity components using new `GetComponents()` method:
@@ -26,18 +37,45 @@ let player = GetPlayer(GetGameInstance());
 player.AddComponent(comp);
 ```
 
-To properly initialize components, you have to add components at the right moment, for example, when entity is assembled.
+To properly initialize components, you have to add components at the right moment, for example, 
+when entity is assembled.
 
-### Entity template
+### Mesh appearances
 
-You can get path to entity template used to create entity:
+You can change appearance of mesh components at runtime:
+
+```swift
+comp.ChangeAppearance(n"neon_red");
+```
+
+Alternatively, you can request to load materials after changing component properties directly: 
+
+```swift
+comp.LoadAppearance();
+```
+
+Supported components:
+
+- `entMeshComponent`
+- `entSkinnedMeshComponent`
+- `entMorphTargetSkinnedMeshComponent`
+
+### Morph targets
+
+You can set value (weight) for any morph target (shape key) defined in entity components.
+For player, this includes all morph targets from customization and garment components.
 
 ```swift
 let player = GetPlayer(GetGameInstance());
-let template = entity.GetTemplatePath();
-
-LogChannel(n"DEBUG", s"Entity Template: \(ResRef.GetHash(template))");
+player.ApplyMorphTarget(n"h052", n"nose", 5.0);
 ```
+
+### Reference
+
+- [Entity](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Entity/Entity.reds)
+- [IComponent](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Entity/Component.reds)
+
+## World
 
 ### Spawning entities
 
@@ -182,48 +220,9 @@ class MySpawnHandler extends ScriptableSystem {
 }
 ```
 
-### Reference
+### Controlling weather
 
-- [Entity](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Entity/Entity.reds)
-- [DynamicEntitySystem](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/World/DynamicEntitySystem.reds)
-- [DynamicEntitySpec](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/World/DynamicEntitySpec.reds)
-- [DynamicEntityEvent](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/World/DynamicEntityEvent.reds)
-
-## Vehicles
-
-### Unlocking vehicles
-
-Player vehicles can now be enabled by record ID instead of string, which normally can't be retrieved at runtime:
-
-```swift
-let vehicleSystem = GameInstance.GetVehicleSystem(GetGameInstance());
-vehicleSystem.EnablePlayerVehicleID(t"Vehicle.v_sport2_quadra_type66_avenger_player", true);
-```
-
-### Reference
-
-- [VehicleSystem](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/World/VehicleSystem.reds)
-
-## Inventory
-
-### Managing wardrobe
-
-Items can be permanently removed from wardrobe:
-
-```swift
-let wardrobeSystem = GameInstance.GetWardrobeSystem(GetGameInstance());
-wardrobeSystem.ForgetItemID(ItemID.FromTDBID("Items.Glasses_03_basic_09"));
-```
-
-### Reference
-
-- [WardrobeSystem](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Inventory/WardrobeSystem.reds)
-
-## Weather
-
-### Set weather on demand
-
-You can request the weather using new `SetWeather()` method:
+You can control the weather using new `SetWeather()` method:
 
 ```swift
 let weatherSystem = GameInstance.GetWeatherSystem(GetGameInstance());
@@ -231,7 +230,8 @@ weatherSystem.SetWeather(n"24h_weather_rain", 10.0, 5);
 ```
 
 The second parameter `blendTime` controls the smoothness of the weather transition.
-Depending on the area and current weather cycle, it may be necessary to use a higher priority as the third parameter for the weather to take effect.
+Depending on the area and current weather cycle, it may be necessary to pass a higher priority 
+as the third parameter for the weather to take effect.
 
 To release the weather and allow it to return to its normal cycle, call `ResetWeather()` method:
 
@@ -248,7 +248,52 @@ weatherSystem.ResetWeather(true);
 
 ### Reference
 
+- [DynamicEntitySystem](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/World/DynamicEntitySystem.reds)
+- [DynamicEntitySpec](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/World/DynamicEntitySpec.reds)
+- [DynamicEntityEvent](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/World/DynamicEntityEvent.reds)
 - [WeatherSystem](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/World/WeatherSystem.reds)
+
+## Player
+
+### Accessing player objects
+
+Besides the main player object, there are other player related puppets you may want to access.
+With new functions added to player system you can access: 
+
+- Customization screen puppet 
+- Inventory screen puppet
+- Photo mode puppet
+
+```swift
+let playerSystem = GameInstance.GetPlayerSystem(GetGameInstance());
+let customizationPuppet = playerSystem.GetCustomizationPuppet();
+let inventoryPuppet = playerSystem.GetInventoryPuppet();
+let photoPuppet = playerSystem.GetPhotoPuppet();
+```
+
+### Managing wardrobe
+
+Items can be permanently removed from wardrobe:
+
+```swift
+let wardrobeSystem = GameInstance.GetWardrobeSystem(GetGameInstance());
+wardrobeSystem.ForgetItemID(ItemID.FromTDBID("Items.Glasses_03_basic_09"));
+```
+
+### Unlocking vehicles
+
+Player vehicles can now be enabled by record ID instead of string, which normally can't be retrieved at runtime:
+
+```swift
+let vehicleSystem = GameInstance.GetVehicleSystem(GetGameInstance());
+vehicleSystem.EnablePlayerVehicleID(t"Vehicle.v_sport2_quadra_type66_avenger_player", true);
+```
+
+### Reference
+
+- [PlayerSystem](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Player/PlayerSystem.reds)
+- [VehicleSystem](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/World/VehicleSystem.reds)
+- [WardrobeSystem](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Player/WardrobeSystem.reds)
 
 ## Lifecycle
 
