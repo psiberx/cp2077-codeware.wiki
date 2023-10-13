@@ -239,7 +239,7 @@ To release the weather and allow it to return to its normal cycle, call `ResetWe
 weatherSystem.ResetWeather();
 ```
 
-To immediately restore the weather for the area without waithing for the next cycle, 
+To immediately restore the weather for the area without waiting for the next cycle, 
 set parameter `forceRestore` to `true`:
 
 ```swift
@@ -292,7 +292,7 @@ vehicleSystem.EnablePlayerVehicleID(t"Vehicle.v_sport2_quadra_type66_avenger_pla
 ### Reference
 
 - [PlayerSystem](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Player/PlayerSystem.reds)
-- [VehicleSystem](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/World/VehicleSystem.reds)
+- [VehicleSystem](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Player/VehicleSystem.reds)
 - [WardrobeSystem](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Player/WardrobeSystem.reds)
 
 ## Lifecycle
