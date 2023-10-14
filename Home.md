@@ -58,6 +58,7 @@ Supported components:
 
 - `entMeshComponent`
 - `entSkinnedMeshComponent`
+- `entGarmentSkinnedMeshComponent`
 - `entMorphTargetSkinnedMeshComponent`
 
 ### Morph targets
