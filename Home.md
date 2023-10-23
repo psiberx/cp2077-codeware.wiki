@@ -1,4 +1,4 @@
-Version: 1.3.1
+Version: 1.4.1
 
 ## Entities
 
@@ -85,8 +85,8 @@ To create a new entity you have to define an entity spec using next options:
 
 | Option           |      Type      |  Default   | Description                                                                                                                               |
 |:-----------------|:--------------:|:----------:|:------------------------------------------------------------------------------------------------------------------------------------------|
-| `recordID`       |  `TweakDBID`   |     –      | The record to spawn. Can be any `SpawnableObject` record.                                                                                 |
-| `templatePath`   |    `ResRef`    |     –      | The entity template (`.ent`) to spawn. Can't be used together with `recordID`.                                                            |
+| `recordID`       |  `TweakDBID`   |     –      | The record to spawn. Can be any `SpawnableObject` record. Must be used for spawning fully functional NPCs and vehicles.                                                                                |
+| `templatePath`   |    `ResRef`    |     –      | The entity template (`.ent`) to spawn. Can't be used together with `recordID`. NPCs and vehicles                                                        may not function properly if spawned using template.   |
 | `appearanceName` |    `CName`     |   `None`   | Initial appearance. If not set, then appearance will be determined based on the record and/or entity template.                            |
 | `position`       |   `Vector4`    |   `Zero`   | Initial spawn position.                                                                                                                   |
 | `orientation`    |  `Quaternion`  | `Identity` | Initial spawn rotation.                                                                                                                   |
