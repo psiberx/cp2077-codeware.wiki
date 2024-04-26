@@ -443,6 +443,28 @@ set parameter `forceRestore` to `true`:
 weatherSystem.ResetWeather(true);
 ```
 
+### Spatial queries
+
+You can now extract world node or entity from `TraceResult` you get from ray casting.
+
+```swift
+public static func GetLookAtTarget() -> ref<ISerializable> {
+  let player = GetPlayer(GetGameInstance());
+  let targetingSystem = GameInstance.GetTargetingSystem(GetGameInstance());
+  let spatialQueriesSystem = GameInstance.GetSpatialQueriesSystem(GetGameInstance());
+
+  let aimPosition: Vector4;
+  let aimForward: Vector4;
+  targetingSystem.GetCrosshairData(player, aimPosition, aimForward);
+
+  let endPosition = aimPosition + 100.0 * aimForward;
+  let traceResult: TraceResult;
+  spatialQueriesSystem.SyncRaycastByCollisionGroup(aimPosition, endPosition, n"Dynamic", traceResult, false, false);
+
+  return TraceResult.GetHitObject(traceResult);
+}
+```
+
 ### Reference
 
 - [DynamicEntitySystem](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/World/DynamicEntitySystem.reds)
