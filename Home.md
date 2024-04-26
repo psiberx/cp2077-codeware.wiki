@@ -47,7 +47,7 @@ class MyService extends ScriptableService {
 
   private cb func OnLoad() {
     this.stats.counter += 1;
-    LogChannel(n"DEBUG", s"The game launched \(this.stats.counter) time(s) after installing the mod");
+    LogChannel(n"DEBUG", s"The game launched \(this.stats.counter) time(s) since installing the mod");
   }
 }
 ```
