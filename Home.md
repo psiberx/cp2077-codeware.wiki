@@ -58,10 +58,8 @@ and unmarked fields are reset to defaults on each game launch.
 It's safe to change persistent data structure at any time.
 
 > **Referencing game objects**  
-> Be careful with storing references to game objects in services.  
-> Most objects must be disposed when game session ends.  
-> An unreleased reference can interfere with normal object disposal 
-> and lead to bugs such as disappearing sounds or crashes.
+> Be careful with storing references to game objects in services. Most objects must be disposed when game session ends.  
+> An unreleased reference can interfere with normal object disposal and lead to bugs such as disappearing sounds or crashes.
 
 ### Game events
 
