@@ -53,7 +53,7 @@ class MyService extends ScriptableService {
 ```
 
 Persistence is available for all types except `String`, `ResRef`, `Variant`.
-In case of objects, only fields marked as `permanent` are restored, 
+In case of objects, only fields marked as `persistent` are restored, 
 and unmarked fields are reset to defaults on each game launch.
 It's safe to change persistent data structure at any time.
 
