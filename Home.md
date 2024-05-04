@@ -1,4 +1,4 @@
-Version: 1.9.0
+Version: 1.9.2
 
 ## Lifecycle
 
@@ -439,6 +439,27 @@ set parameter `forceRestore` to `true`:
 
 ```swift
 weatherSystem.ResetWeather(true);
+```
+
+### Controlling prefabs and variants
+
+You can control world state like quest and scene nodes do.
+With custom streaming sectors and variants, you can quickly activate and deactive group of nodes. 
+
+```swift
+let worldStateSystem = GameInstance.GetWorldStateSystem();
+
+worldStateSystem.TogglePrefab(CreateNodeRef("$/03_night_city/se1/loc_ma_bls_ina_se1_13_prefab3CX3BZA/loc_ma_bls_ina_se1_13_openworld_prefabA6C6LTI"), true);
+worldStateSystem.TogglePrefabVariant(CreateNodeRef("#loc_ma_bls_gas_station_small_v2_interior_v1_deco_v1"), "robbery", true)
+```
+
+### Controlling communities
+
+```swift
+let worldStateSystem = GameInstance.GetWorldStateSystem();
+
+worldStateSystem.ActivateCommunity(CreateNodeRef("#bls_ina_se1_foodshop_03_com"));
+worldStateSystem.DeactivateCommunity(CreateNodeRef("#de_pac_cvi_03_com"));
 ```
 
 ### Spatial queries
