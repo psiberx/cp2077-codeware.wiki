@@ -1218,6 +1218,13 @@ Add the following operators:
 Add the following casts:
  - `Vector2` to/from `Vector3`
 
+### TDBID
+
+```swift
+let hash = 191898568373ul; // Mizutani Shion Coyote
+let recordID = TDBID.FromNumber(hash);
+```
+
 ### Reference
 
 - [CName](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Utils/CName.reds)
@@ -1228,3 +1235,4 @@ Add the following casts:
 - [Bits](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Utils/Bits.reds)
 - [Vector2](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Utils/Vector2.reds)
 - [Vector3](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Utils/Vector3.reds)
+- [TDBID](https://github.com/psiberx/cp2077-codeware/blob/main/scripts/Utils/TDBID.reds)
